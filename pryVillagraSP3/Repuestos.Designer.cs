@@ -45,6 +45,8 @@
             lblMarca = new Label();
             tabPage2 = new TabPage();
             gboConsulta = new GroupBox();
+            lblMarcaFiltro = new Label();
+            lblOrigenFiltro = new Label();
             cboOrigen = new ComboBox();
             cboMarcaFiltro = new ComboBox();
             dgvDatos = new DataGridView();
@@ -53,8 +55,6 @@
             colNumero = new DataGridViewTextBoxColumn();
             colDescripcion = new DataGridViewTextBoxColumn();
             colPrecio = new DataGridViewTextBoxColumn();
-            lblOrigenFiltro = new Label();
-            lblMarcaFiltro = new Label();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             gboDatos.SuspendLayout();
@@ -125,9 +125,11 @@
             // mtbNumero
             // 
             mtbNumero.Location = new Point(125, 122);
+            mtbNumero.Mask = "99999";
             mtbNumero.Name = "mtbNumero";
             mtbNumero.Size = new Size(100, 23);
             mtbNumero.TabIndex = 9;
+            mtbNumero.ValidatingType = typeof(int);
             mtbNumero.MaskInputRejected += mtbNumero_MaskInputRejected;
             mtbNumero.KeyPress += mtbNumero_KeyPress;
             // 
@@ -189,6 +191,7 @@
             // cmbOrigenFiltro
             // 
             cmbOrigenFiltro.FormattingEnabled = true;
+            cmbOrigenFiltro.Items.AddRange(new object[] { "(N) Nacional", "(I) Importado" });
             cmbOrigenFiltro.Location = new Point(205, 65);
             cmbOrigenFiltro.Name = "cmbOrigenFiltro";
             cmbOrigenFiltro.Size = new Size(121, 23);
@@ -236,6 +239,24 @@
             gboConsulta.TabIndex = 1;
             gboConsulta.TabStop = false;
             gboConsulta.Text = "Consulta";
+            // 
+            // lblMarcaFiltro
+            // 
+            lblMarcaFiltro.AutoSize = true;
+            lblMarcaFiltro.Location = new Point(28, 31);
+            lblMarcaFiltro.Name = "lblMarcaFiltro";
+            lblMarcaFiltro.Size = new Size(70, 15);
+            lblMarcaFiltro.TabIndex = 4;
+            lblMarcaFiltro.Text = "Marca Filtro";
+            // 
+            // lblOrigenFiltro
+            // 
+            lblOrigenFiltro.AutoSize = true;
+            lblOrigenFiltro.Location = new Point(245, 31);
+            lblOrigenFiltro.Name = "lblOrigenFiltro";
+            lblOrigenFiltro.Size = new Size(73, 15);
+            lblOrigenFiltro.TabIndex = 3;
+            lblOrigenFiltro.Text = "Origen Filtro";
             // 
             // cboOrigen
             // 
@@ -286,24 +307,6 @@
             // 
             colPrecio.HeaderText = "Precio";
             colPrecio.Name = "colPrecio";
-            // 
-            // lblOrigenFiltro
-            // 
-            lblOrigenFiltro.AutoSize = true;
-            lblOrigenFiltro.Location = new Point(245, 31);
-            lblOrigenFiltro.Name = "lblOrigenFiltro";
-            lblOrigenFiltro.Size = new Size(73, 15);
-            lblOrigenFiltro.TabIndex = 3;
-            lblOrigenFiltro.Text = "Origen Filtro";
-            // 
-            // lblMarcaFiltro
-            // 
-            lblMarcaFiltro.AutoSize = true;
-            lblMarcaFiltro.Location = new Point(28, 31);
-            lblMarcaFiltro.Name = "lblMarcaFiltro";
-            lblMarcaFiltro.Size = new Size(70, 15);
-            lblMarcaFiltro.TabIndex = 4;
-            lblMarcaFiltro.Text = "Marca Filtro";
             // 
             // Repuestos
             // 
