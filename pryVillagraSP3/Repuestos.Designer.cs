@@ -316,6 +316,7 @@
             Controls.Add(tabControl1);
             Name = "Repuestos";
             Text = "Repuestos";
+            Load += Repuestos_Load_1;
             tabControl1.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
             gboDatos.ResumeLayout(false);
